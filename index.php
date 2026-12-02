@@ -66,24 +66,22 @@ $head_extra .= "\n    <script src=\"https://www.google.com/recaptcha/api.js?rend
 $head_extra .= <<<'HTML'
 
     <style>
-    .cn-vp{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px}
-    .cn-vp-side{position:relative;min-height:0}
-    .cn-vp .cn-vp-list{position:absolute;top:0;right:0;bottom:0;left:0;margin:0;padding:0;list-style:none;overflow-y:auto;background:#f7f4ef;border:1px solid #e7e1d8;border-radius:6px}
-    .cn-vp .cn-vp-list>li{margin:0;padding:0;list-style:none}
-    .cn-vp a.cn-vp-item{display:flex;gap:10px;align-items:flex-start;padding:8px 10px 8px 7px;border-left:3px solid transparent;color:#24201c;text-decoration:none;line-height:1.3}
+    .cn-vp{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:start}
+    .cn-vp-side{min-width:0}
+    .cn-vp .cn-vp-list{display:grid;grid-template-columns:1fr 1fr;gap:2px 6px;margin:0;padding:5px;list-style:none;background:#f7f4ef;border:1px solid #e7e1d8;border-radius:6px}
+    .cn-vp .cn-vp-list>li{margin:0;padding:0;list-style:none;min-width:0}
+    .cn-vp a.cn-vp-item{display:block;height:100%;padding:3px 3px 2px;border-bottom:2px solid transparent;border-radius:4px;color:#24201c;text-decoration:none;line-height:1.25}
     .cn-vp a.cn-vp-item:hover,.cn-vp a.cn-vp-item:focus{background:#f0eae1;color:#24201c;text-decoration:none}
-    .cn-vp a.cn-vp-item.is-on{background:#ede3d5;border-left-color:#c9853f}
-    .cn-vp-thumb{flex:0 0 104px;width:104px;aspect-ratio:16/9;background:#24201c;border-radius:4px;overflow:hidden}
+    .cn-vp a.cn-vp-item.is-on{background:#ede3d5;border-bottom-color:#c9853f}
+    .cn-vp-thumb{display:block;width:100%;aspect-ratio:16/9;background:#24201c;border-radius:4px;overflow:hidden}
     .cn-vp-thumb img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;border:0}
-    .cn-vp-title{font-size:14px;font-weight:600;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-    @media (max-width:860px){
+    .cn-vp-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:3px;font-size:13px;font-weight:600}
+    @media (max-width:1100px){
     .cn-vp{grid-template-columns:minmax(0,1fr);gap:10px}
-    .cn-vp .cn-vp-list{position:static;display:flex;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+    .cn-vp .cn-vp-list{display:flex;gap:0;padding:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
     .cn-vp .cn-vp-list>li{flex:0 0 148px}
-    .cn-vp a.cn-vp-item{flex-direction:column;gap:6px;height:100%;padding:8px 8px 6px;border-left:0;border-bottom:3px solid transparent}
-    .cn-vp a.cn-vp-item.is-on{border-bottom-color:#c9853f}
-    .cn-vp-thumb{flex:none;width:100%}
-    .cn-vp-title{font-size:13px;-webkit-line-clamp:2}
+    .cn-vp a.cn-vp-item{padding:8px 8px 6px;border-bottom-width:3px;border-radius:0}
+    .cn-vp-title{margin-top:5px}
     }
     </style>
 HTML;
@@ -120,14 +118,13 @@ include __DIR__ . '/includes/header.php';
     </div>
     <div class="cn-vp-side">
       <ol class="cn-vp-list">
-        <li><a class="cn-vp-item is-on" aria-current="true" href="choose-neighbors-film.html" data-src="choose-neighbors-film.html"><span class="cn-vp-thumb"><img src="/img/film-thumb.jpg" alt="" width="160" height="90"></span><span class="cn-vp-title">Choose Neighbors — the film</span></a></li>
-        <li><a class="cn-vp-item" href="https://www.youtube.com/watch?v=ScOosRkxDpo" data-src="https://www.youtube-nocookie.com/embed/ScOosRkxDpo?autoplay=1&amp;rel=0"><span class="cn-vp-thumb"><img src="https://i.ytimg.com/vi/ScOosRkxDpo/mqdefault.jpg" alt="" width="160" height="90" loading="lazy"></span><span class="cn-vp-title">Lack of purpose without work?</span></a></li>
-        <li><a class="cn-vp-item" href="https://www.youtube.com/watch?v=6eorzZOCm80" data-src="https://www.youtube-nocookie.com/embed/6eorzZOCm80?autoplay=1&amp;rel=0"><span class="cn-vp-thumb"><img src="https://i.ytimg.com/vi/6eorzZOCm80/mqdefault.jpg" alt="" width="160" height="90" loading="lazy"></span><span class="cn-vp-title">The Birth of Civilization (12,000 BC - 2300 BC) | The Human Chronicle (Episode 1)</span></a></li>
-        <li><a class="cn-vp-item" href="https://www.youtube.com/watch?v=AXz0kbMKPu0" data-src="https://www.youtube-nocookie.com/embed/AXz0kbMKPu0?autoplay=1&amp;rel=0"><span class="cn-vp-thumb"><img src="https://i.ytimg.com/vi/AXz0kbMKPu0/mqdefault.jpg" alt="" width="160" height="90" loading="lazy"></span><span class="cn-vp-title">How Humans Invented Nationalism</span></a></li>
+        <li><a class="cn-vp-item is-on" aria-current="true" href="choose-neighbors-film.html" data-src="choose-neighbors-film.html"><span class="cn-vp-thumb"><img src="/img/film-thumb.jpg" alt="" width="160" height="90"></span><span class="cn-vp-title">Choose Neighbors</span></a></li>
+        <li><a class="cn-vp-item" href="https://www.youtube.com/watch?v=ScOosRkxDpo" data-src="https://www.youtube-nocookie.com/embed/ScOosRkxDpo?autoplay=1&amp;rel=0"><span class="cn-vp-thumb"><img src="https://i.ytimg.com/vi/ScOosRkxDpo/mqdefault.jpg" alt="" width="160" height="90" loading="lazy"></span><span class="cn-vp-title">What would you do?</span></a></li>
+        <li><a class="cn-vp-item" href="https://www.youtube.com/watch?v=6eorzZOCm80" data-src="https://www.youtube-nocookie.com/embed/6eorzZOCm80?autoplay=1&amp;rel=0"><span class="cn-vp-thumb"><img src="https://i.ytimg.com/vi/6eorzZOCm80/mqdefault.jpg" alt="" width="160" height="90" loading="lazy"></span><span class="cn-vp-title">The Birth of Civilization</span></a></li>
+        <li><a class="cn-vp-item" href="https://www.youtube.com/watch?v=AXz0kbMKPu0" data-src="https://www.youtube-nocookie.com/embed/AXz0kbMKPu0?autoplay=1&amp;rel=0"><span class="cn-vp-thumb"><img src="https://i.ytimg.com/vi/AXz0kbMKPu0/mqdefault.jpg" alt="" width="160" height="90" loading="lazy"></span><span class="cn-vp-title">Nationalism</span></a></li>
         <li><a class="cn-vp-item" href="https://www.youtube.com/watch?v=mmwWYUolqVs" data-src="https://www.youtube-nocookie.com/embed/mmwWYUolqVs?autoplay=1&amp;rel=0"><span class="cn-vp-thumb"><img src="https://i.ytimg.com/vi/mmwWYUolqVs/mqdefault.jpg" alt="" width="160" height="90" loading="lazy"></span><span class="cn-vp-title">The Virginia Company</span></a></li>
-        <li><a class="cn-vp-item" href="https://www.youtube.com/watch?v=PntbOwNUt00" data-src="https://www.youtube-nocookie.com/embed/PntbOwNUt00?autoplay=1&amp;rel=0"><span class="cn-vp-thumb"><img src="https://i.ytimg.com/vi/PntbOwNUt00/mqdefault.jpg" alt="" width="160" height="90" loading="lazy"></span><span class="cn-vp-title">The Life and Philosophy of Epicurus</span></a></li>
-        <li><a class="cn-vp-item" href="https://www.youtube.com/watch?v=uoZvpaTH6hs" data-src="https://www.youtube-nocookie.com/embed/uoZvpaTH6hs?autoplay=1&amp;rel=0"><span class="cn-vp-thumb"><img src="https://i.ytimg.com/vi/uoZvpaTH6hs/mqdefault.jpg" alt="" width="160" height="90" loading="lazy"></span><span class="cn-vp-title">Addiction Isn’t What You Think… 🧠💔</span></a></li>
-        <li><a class="cn-vp-item" href="https://www.youtube.com/watch?v=8uoJNv9ufjM" data-src="https://www.youtube-nocookie.com/embed/8uoJNv9ufjM?autoplay=1&amp;rel=0"><span class="cn-vp-thumb"><img src="https://i.ytimg.com/vi/8uoJNv9ufjM/mqdefault.jpg" alt="" width="160" height="90" loading="lazy"></span><span class="cn-vp-title">Why Nothing Feels Exciting Anymore</span></a></li>
+        <li><a class="cn-vp-item" href="https://www.youtube.com/watch?v=8uoJNv9ufjM" data-src="https://www.youtube-nocookie.com/embed/8uoJNv9ufjM?autoplay=1&amp;rel=0"><span class="cn-vp-thumb"><img src="https://i.ytimg.com/vi/8uoJNv9ufjM/mqdefault.jpg" alt="" width="160" height="90" loading="lazy"></span><span class="cn-vp-title">Boredom</span></a></li>
+        <li><a class="cn-vp-item" href="https://www.youtube.com/watch?v=uoZvpaTH6hs" data-src="https://www.youtube-nocookie.com/embed/uoZvpaTH6hs?autoplay=1&amp;rel=0"><span class="cn-vp-thumb"><img src="https://i.ytimg.com/vi/uoZvpaTH6hs/mqdefault.jpg" alt="" width="160" height="90" loading="lazy"></span><span class="cn-vp-title">Addiction...</span></a></li>
       </ol>
     </div>
   </div>
