@@ -62,6 +62,31 @@ HTML;
 $head_extra .= "\n    <script src=\"https://www.google.com/recaptcha/api.js?render=" . RECAPTCHA_SITE_KEY . "\"></script>"
              . "\n    <script src=\"https://accounts.google.com/gsi/client\" async defer></script>"
              . "\n    <style>body.home .content-page{background:#fff}</style>";
+/* the video player and the list of videos beside it, at the top of the homepage */
+$head_extra .= <<<'HTML'
+
+    <style>
+    .cn-vp{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px}
+    .cn-vp-side{position:relative;min-height:0}
+    .cn-vp .cn-vp-list{position:absolute;top:0;right:0;bottom:0;left:0;margin:0;padding:0;list-style:none;overflow-y:auto;background:#f7f4ef;border:1px solid #e7e1d8;border-radius:6px}
+    .cn-vp .cn-vp-list>li{margin:0;padding:0;list-style:none}
+    .cn-vp a.cn-vp-item{display:flex;gap:10px;align-items:flex-start;padding:8px 10px 8px 7px;border-left:3px solid transparent;color:#24201c;text-decoration:none;line-height:1.3}
+    .cn-vp a.cn-vp-item:hover,.cn-vp a.cn-vp-item:focus{background:#f0eae1;color:#24201c;text-decoration:none}
+    .cn-vp a.cn-vp-item.is-on{background:#ede3d5;border-left-color:#c9853f}
+    .cn-vp-thumb{flex:0 0 104px;width:104px;aspect-ratio:16/9;background:#24201c;border-radius:4px;overflow:hidden}
+    .cn-vp-thumb img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;border:0}
+    .cn-vp-title{font-size:14px;font-weight:600;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+    @media (max-width:860px){
+    .cn-vp{grid-template-columns:minmax(0,1fr);gap:10px}
+    .cn-vp .cn-vp-list{position:static;display:flex;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+    .cn-vp .cn-vp-list>li{flex:0 0 148px}
+    .cn-vp a.cn-vp-item{flex-direction:column;gap:6px;height:100%;padding:8px 8px 6px;border-left:0;border-bottom:3px solid transparent}
+    .cn-vp a.cn-vp-item.is-on{border-bottom-color:#c9853f}
+    .cn-vp-thumb{flex:none;width:100%}
+    .cn-vp-title{font-size:13px;-webkit-line-clamp:2}
+    }
+    </style>
+HTML;
 $footer_extra = '';
 include __DIR__ . '/includes/header.php';
 ?>
@@ -85,11 +110,44 @@ include __DIR__ . '/includes/header.php';
             
 <div style="max-width:1100px;margin:30px auto">
   <h1 style="font-size:clamp(24px,4vw,38px);text-align:center;margin:0 0 18px;font-weight:600">Choose your neighbors &mdash; homes designed around friendship</h1>
-  <div style="position:relative;width:100%;aspect-ratio:16/9">
-    <iframe src="choose-neighbors-film.html" title="Choose Neighbors — the film" allowfullscreen
-            style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+  <div class="cn-vp">
+    <div class="cn-vp-main">
+      <div style="position:relative;width:100%;aspect-ratio:16/9">
+        <iframe id="cn-vp-frame" src="choose-neighbors-film.html" title="Choose Neighbors — the film" allowfullscreen
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+      </div>
+    </div>
+    <div class="cn-vp-side">
+      <ol class="cn-vp-list">
+        <li><a class="cn-vp-item is-on" aria-current="true" href="choose-neighbors-film.html" data-src="choose-neighbors-film.html"><span class="cn-vp-thumb"><img src="/img/film-thumb.jpg" alt="" width="160" height="90"></span><span class="cn-vp-title">Choose Neighbors — the film</span></a></li>
+        <li><a class="cn-vp-item" href="https://www.youtube.com/watch?v=ScOosRkxDpo" data-src="https://www.youtube-nocookie.com/embed/ScOosRkxDpo?autoplay=1&amp;rel=0"><span class="cn-vp-thumb"><img src="https://i.ytimg.com/vi/ScOosRkxDpo/mqdefault.jpg" alt="" width="160" height="90" loading="lazy"></span><span class="cn-vp-title">Lack of purpose without work?</span></a></li>
+        <li><a class="cn-vp-item" href="https://www.youtube.com/watch?v=6eorzZOCm80" data-src="https://www.youtube-nocookie.com/embed/6eorzZOCm80?autoplay=1&amp;rel=0"><span class="cn-vp-thumb"><img src="https://i.ytimg.com/vi/6eorzZOCm80/mqdefault.jpg" alt="" width="160" height="90" loading="lazy"></span><span class="cn-vp-title">The Birth of Civilization (12,000 BC - 2300 BC) | The Human Chronicle (Episode 1)</span></a></li>
+        <li><a class="cn-vp-item" href="https://www.youtube.com/watch?v=AXz0kbMKPu0" data-src="https://www.youtube-nocookie.com/embed/AXz0kbMKPu0?autoplay=1&amp;rel=0"><span class="cn-vp-thumb"><img src="https://i.ytimg.com/vi/AXz0kbMKPu0/mqdefault.jpg" alt="" width="160" height="90" loading="lazy"></span><span class="cn-vp-title">How Humans Invented Nationalism</span></a></li>
+        <li><a class="cn-vp-item" href="https://www.youtube.com/watch?v=mmwWYUolqVs" data-src="https://www.youtube-nocookie.com/embed/mmwWYUolqVs?autoplay=1&amp;rel=0"><span class="cn-vp-thumb"><img src="https://i.ytimg.com/vi/mmwWYUolqVs/mqdefault.jpg" alt="" width="160" height="90" loading="lazy"></span><span class="cn-vp-title">The Virginia Company</span></a></li>
+        <li><a class="cn-vp-item" href="https://www.youtube.com/watch?v=PntbOwNUt00" data-src="https://www.youtube-nocookie.com/embed/PntbOwNUt00?autoplay=1&amp;rel=0"><span class="cn-vp-thumb"><img src="https://i.ytimg.com/vi/PntbOwNUt00/mqdefault.jpg" alt="" width="160" height="90" loading="lazy"></span><span class="cn-vp-title">The Life and Philosophy of Epicurus</span></a></li>
+        <li><a class="cn-vp-item" href="https://www.youtube.com/watch?v=uoZvpaTH6hs" data-src="https://www.youtube-nocookie.com/embed/uoZvpaTH6hs?autoplay=1&amp;rel=0"><span class="cn-vp-thumb"><img src="https://i.ytimg.com/vi/uoZvpaTH6hs/mqdefault.jpg" alt="" width="160" height="90" loading="lazy"></span><span class="cn-vp-title">Addiction Isn’t What You Think… 🧠💔</span></a></li>
+        <li><a class="cn-vp-item" href="https://www.youtube.com/watch?v=8uoJNv9ufjM" data-src="https://www.youtube-nocookie.com/embed/8uoJNv9ufjM?autoplay=1&amp;rel=0"><span class="cn-vp-thumb"><img src="https://i.ytimg.com/vi/8uoJNv9ufjM/mqdefault.jpg" alt="" width="160" height="90" loading="lazy"></span><span class="cn-vp-title">Why Nothing Feels Exciting Anymore</span></a></li>
+      </ol>
+    </div>
   </div>
 </div>
+<script>
+(function(){
+  var frame=document.getElementById('cn-vp-frame'),list=document.querySelector('.cn-vp-list');
+  if(!frame||!list||!list.addEventListener)return;
+  list.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a.cn-vp-item'):null;
+    if(!a||!a.getAttribute('data-src')||e.ctrlKey||e.metaKey||e.shiftKey)return;
+    e.preventDefault();
+    frame.src=a.getAttribute('data-src');
+    frame.title=(a.textContent||'').replace(/\s+/g,' ').replace(/^ | $/g,'');
+    var on=list.querySelector('.is-on');
+    if(on){on.classList.remove('is-on');on.removeAttribute('aria-current');}
+    a.classList.add('is-on');a.setAttribute('aria-current','true');
+  });
+})();
+</script>
 
 
 
