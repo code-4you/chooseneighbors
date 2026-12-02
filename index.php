@@ -66,11 +66,11 @@ $head_extra .= "\n    <script src=\"https://www.google.com/recaptcha/api.js?rend
 $head_extra .= <<<'HTML'
 
     <style>
-    .cn-vp{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:start}
-    .cn-vp-side{min-width:0}
-    .cn-vp .cn-vp-list{display:grid;grid-template-columns:1fr 1fr;gap:2px 6px;margin:0;padding:5px;list-style:none;background:#f7f4ef;border:1px solid #e7e1d8;border-radius:6px}
-    .cn-vp .cn-vp-list>li{margin:0;padding:0;list-style:none;min-width:0}
-    .cn-vp a.cn-vp-item{display:block;height:100%;padding:3px 3px 2px;border-bottom:2px solid transparent;border-radius:4px;color:#24201c;text-decoration:none;line-height:1.25}
+    .cn-vp{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:14px}
+    .cn-vp-side{position:relative;min-width:0;min-height:0}
+    .cn-vp .cn-vp-list{position:absolute;top:0;right:0;bottom:0;left:0;margin:0;padding:5px;list-style:none;overflow-y:auto;scrollbar-width:thin;background:#f7f4ef;border:1px solid #e7e1d8;border-radius:6px}
+    .cn-vp .cn-vp-list>li{margin:0 0 2px;padding:0;list-style:none;min-width:0}
+    .cn-vp a.cn-vp-item{display:block;padding:3px 3px 2px;border-bottom:2px solid transparent;border-radius:4px;color:#24201c;text-decoration:none;line-height:1.25}
     .cn-vp a.cn-vp-item:hover,.cn-vp a.cn-vp-item:focus{background:#f0eae1;color:#24201c;text-decoration:none}
     .cn-vp a.cn-vp-item.is-on{background:#ede3d5;border-bottom-color:#c9853f}
     .cn-vp-thumb{display:block;width:100%;aspect-ratio:16/9;background:#24201c;border-radius:4px;overflow:hidden}
@@ -78,9 +78,9 @@ $head_extra .= <<<'HTML'
     .cn-vp-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:3px;font-size:13px;font-weight:600}
     @media (max-width:1100px){
     .cn-vp{grid-template-columns:minmax(0,1fr);gap:10px}
-    .cn-vp .cn-vp-list{display:flex;gap:0;padding:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
-    .cn-vp .cn-vp-list>li{flex:0 0 148px}
-    .cn-vp a.cn-vp-item{padding:8px 8px 6px;border-bottom-width:3px;border-radius:0}
+    .cn-vp .cn-vp-list{position:static;display:flex;padding:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+    .cn-vp .cn-vp-list>li{flex:0 0 148px;margin:0}
+    .cn-vp a.cn-vp-item{height:100%;padding:8px 8px 6px;border-bottom-width:3px;border-radius:0}
     .cn-vp-title{margin-top:5px}
     }
     </style>
