@@ -85,6 +85,14 @@ $head_extra .= <<<'HTML'
     }
     </style>
 HTML;
+/* Communities near you: the list stays inside the screen, and no picture on phones */
+$head_extra .= <<<'HTML'
+
+    <style>
+    .cn-near-row{min-width:0;max-width:100%}
+    @media (max-width:740px){.cn-near-pic{display:none}}
+    </style>
+HTML;
 $footer_extra = '';
 include __DIR__ . '/includes/header.php';
 ?>
@@ -239,8 +247,8 @@ include __DIR__ . '/includes/header.php';
 
             <?php if (count($cn_list) > 0): ?>
             <div class="wrap-landing-info-container">
-              <div style="display:flex;flex-wrap:wrap;align-items:stretch;gap:32px">
-                <div style="flex:1 1 280px;min-height:280px;background:url('/img/3.jpg') center/cover no-repeat;border-radius:10px"></div>
+              <div class="cn-near-row" style="display:flex;flex-wrap:wrap;align-items:stretch;gap:32px">
+                <div class="cn-near-pic" style="flex:1 1 280px;min-height:280px;background:url('/img/3.jpg') center/cover no-repeat;border-radius:10px"></div>
                 <div class="wrap-landing-info" style="text-align:left;flex:1.4 1 340px;padding:6px 0;">
                     <h3 style="margin:0 0 4px">Communities near you</h3>
                     <p style="font-size:14px;color:#6b6055;margin:0 0 14px"><?php echo e($cn_region); ?>, <?php echo e($cn_country); ?> &mdash; compiled with AI, verify before visiting &middot; <a href="/find-a-community" style="text-decoration:underline">see all &amp; filter by type &rarr;</a></p>
